@@ -203,6 +203,21 @@ form button:hover {
     font-weight: bold;
 }
 
+/* Back to Top */
+
+.back-to-top {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+
+    color: #222;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-to-top:hover {
+    text-decoration: underline;
+}
 
 /* Footer */
 
@@ -242,6 +257,9 @@ body.dark-mode textarea {
 
 body.dark-mode #theme-toggle {
     background-color: #444;
+    color: white;
+}
+body.dark-mode .back-to-top {
     color: white;
 }
 
