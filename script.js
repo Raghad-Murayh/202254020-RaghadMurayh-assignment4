@@ -72,22 +72,19 @@ contactForm.addEventListener("submit", function (event) {
 });
 
 // Date API
+
 const currentDate = document.getElementById("current-date");
 
-fetch("https://timeapi.io/api/time/current/zone?timeZone=Asia/Riyadh")
+fetch("https://hourora.app/api/v1/time?tz=Asia/Riyadh")
     .then(function (response) {
         if (!response.ok) {
-            throw new Error("Failed to fetch the current date.");
+            throw new Error("Unable to fetch date.");
         }
 
         return response.json();
     })
     .then(function (data) {
-        const date = new Date(data.dateTime);
-
-        if (Number.isNaN(date.getTime())) {
-            throw new Error("Invalid date received.");
-        }
+        const date = new Date(data.iso);
 
         currentDate.textContent = date.toLocaleDateString("en-US", {
             month: "long",
